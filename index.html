@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividades Recreativas O Legado - Campori</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🏕️ Atividades Recreativas O Legado</h1>
+            <p class="subtitle">Campori de Desbravadores 2025 | UNIAENE</p>
+        </header>
+
+        <main>
+            <!-- Cadastro inicial diretor -->
+            <section class="cadastro-section" id="cadastroSection">
+                <h2>Cadastro do Diretor</h2>
+                <input type="text" id="nomeDiretor" class="input-field" placeholder="Seu nome completo" required>
+                <input type="text" id="nomeClube" class="input-field" placeholder="Nome do Clube" required>
+                <input type="email" id="emailDiretor" class="input-field" placeholder="E-mail (opcional)">
+                <button class="btn btn-primary" onclick="fazerCadastro()">Cadastrar e Entrar</button>
+                <p id="cadastroStatus" class="status-text"></p>
+            </section>
+
+            <!-- Painel de atividades (aparece depois do cadastro) -->
+            <section class="atividades-section" id="atividadesSection" style="display:none;">
+                <h2>Inscrição nas Atividades</h2>
+                <div id="atividadesPainel"></div>
+                <hr>
+
+                <h3>Status do Clube</h3>
+                <ul>
+                    <li><strong>Inscrições efetuadas:</strong> <span id="listaInscricoes"></span></li>
+                    <li><strong>Fila de espera:</strong> <span id="listaEspera"></span></li>
+                </ul>
+            </section>
+
+            <!-- Painel Instrutor (acesso por senha) -->
+            <section class="instrutor-section" id="instrutorSection">
+                <h2>Painel do Instrutor</h2>
+                <input type="password" id="senhaInstrutor" class="input-field" placeholder="Senha do instrutor">
+                <button class="btn btn-success" onclick="loginInstrutor()">Entrar</button>
+                <div id="painelInstrutor" style="display:none;"></div>
+            </section>
+
+            <!-- Seção infos extras e QR code -->
+            <section class="info-section">
+                <h2>Informações do Evento</h2>
+                <p>
+                    Todos os dados são atualizados em tempo real para diretores e instrutores.
+                    Utilize o QR code para inscrição instantânea nas atividades!
+                </p>
+                <div id="qrcodesPainel"></div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 Campori de Desbravadores O Legado | Desenvolvido para Léo Ferreira </p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
